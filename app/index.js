@@ -1,4 +1,5 @@
 import { FlatList, StyleSheet, Text, View } from 'react-native';
+import MenuCard from '../components/MenuCard';
 
 const MENU_ITEMS = [
   { id: '1', name: 'Chai (Doodh Patti)', price: 60, details: 'Fresh milk tea with cardamom' },
@@ -10,10 +11,7 @@ const MENU_ITEMS = [
 
 function handleRenderItem({ item }) {
   return (
-    <View style={styles.row}>
-      <Text style={styles.name}>{item.name}</Text>
-      <Text style={styles.price}>Rs. {item.price}</Text>
-    </View>
+    <MenuCard name={item.name} price={item.price} details={item.details} />
   );
 }
 
@@ -40,7 +38,4 @@ const styles = StyleSheet.create({
   title: { fontSize: 28, fontWeight: 'bold', marginBottom: 4 },
   count: { fontSize: 16, color: '#555', marginBottom: 12 },
   empty: { fontSize: 16, color: '#888', textAlign: 'center', marginTop: 32 },
-  row: { borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 12, marginVertical: 6 },
-  name: { fontSize: 18, fontWeight: '600' },
-  price: { fontSize: 16, color: 'green', marginTop: 4 },
 });
